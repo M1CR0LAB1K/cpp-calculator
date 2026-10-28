@@ -3,7 +3,6 @@
 #include <cmath>
 #include "calculator.h"
 
-using Number = double;
 using namespace std;
 
 bool ReadNumber(Number& result) {
@@ -15,99 +14,97 @@ bool ReadNumber(Number& result) {
 }
 
 bool RunCalculatorCycle() {
-    Number current = 0; // Текущее значение
+    Number current_value = 0; // Текущее значение
     Number operand = 0;
     Number memory = 0;
-    bool hasMemory = false;
+    bool has_memory = false;
     string command;
 
-    if (!ReadNumber(current)) {
+    if (!ReadNumber(current_value)) {
         return false;
     }
 
-    while (true) {
-        if (cin >> command) {
-            if (command == "q") {
-                return true;
-            }
-
-            if (command == "+") {
-                if (!ReadNumber(operand)) {
-                    return false;
-                }
-                current += operand;
-                continue;
-            }
-
-            if (command == "-") {
-                if (!ReadNumber(operand)) {
-                    return false;
-                }
-                current -= operand;
-                continue;
-            }
-
-            if (command == "*") {
-                if (!ReadNumber(operand)) {
-                    return false;
-                }
-                current *= operand;
-                continue;
-            }
-
-            if (command == "/") {
-                if (!ReadNumber(operand)) {
-                    return false;
-                }
-                current /= operand;
-                continue;
-            }
-
-            if (command == "**") {
-                if (!ReadNumber(operand)) {
-                    return false;
-                }
-                current = pow(current, operand);
-                continue;
-            }
-
-            if (command == "=") {
-                cout << current << endl;
-                continue;
-            }
-
-            if (command == "s") {
-                hasMemory = true;
-                memory = current;
-                continue;
-            }
-
-            if (command == "l") {
-                if (!hasMemory) {
-                    cerr << "Error: Memory is empty";
-                    return false;
-                }
-                current = memory;
-                continue;
-            }
-
-            if (command == "c") {
-                current = 0;
-                continue;
-            }
-
-            if (command == ":") {
-                if (!ReadNumber(operand)) {
-                    return false;
-                }
-                current = operand;
-                continue;
-            }
-
-            cerr << "Error: Unknown token " << command;
-            return false;
+    while (cin >> command) {
+        if (command == "q") {
+            return true;
         }
 
+        if (command == "+") {
+            if (!ReadNumber(operand)) {
+                return false;
+            }
+            current_value += operand;
+            continue;
+        }
+
+        if (command == "-") {
+            if (!ReadNumber(operand)) {
+                return false;
+            }
+            current_value -= operand;
+            continue;
+        }
+
+        if (command == "*") {
+            if (!ReadNumber(operand)) {
+                return false;
+            }
+            current_value *= operand;
+            continue;
+        }
+
+        if (command == "/") {
+            if (!ReadNumber(operand)) {
+                return false;
+            }
+            current_value /= operand;
+            continue;
+        }
+
+        if (command == "**") {
+            if (!ReadNumber(operand)) {
+                return false;
+            }
+            current_value = pow(current_value, operand);
+            continue;
+        }
+
+        if (command == "=") {
+            cout << current_value << endl;
+            continue;
+        }
+
+        if (command == "s") {
+            has_memory = true;
+            memory = current_value;
+            continue;
+        }
+
+        if (command == "l") {
+            if (!has_memory) {
+                cerr << "Error: Memory is empty";
+                return false;
+            }
+            current_value = memory;
+            continue;
+        }
+
+        if (command == "c") {
+            current_value = 0;
+            continue;
+        }
+
+        if (command == ":") {
+            if (!ReadNumber(operand)) {
+                return false;
+            }
+            current_value = operand;
+            continue;
+        }
+
+        cerr << "Error: Unknown token " << command;
         return false;
     }
+
+    return false;
 }
