@@ -102,6 +102,11 @@ void MainWindow::on_pbt_delete_clicked() {
 }
 
 void MainWindow::on_pbt_toggle_sign_clicked() {
+    if (input_number_.isEmpty()) {
+        ShowResult(-active_number_);
+        return;
+    }
+
     if (input_number_.startsWith('-')) {
         SetText(input_number_.mid(1));
     } else {
