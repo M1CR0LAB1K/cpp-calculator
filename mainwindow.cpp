@@ -8,7 +8,8 @@ QString NormalizeNumber(const QString& text) {
         return "0";
     }
     if (text.startsWith('-')) {
-        return "-" + NormalizeNumber(text.mid(1));
+        const QString number = NormalizeNumber(text.mid(1));
+        return number == "0" ? number : "-" + number;
     }
     if (text.startsWith('.')) {
         return "0" + text;
@@ -36,6 +37,9 @@ MainWindow::~MainWindow() {
 }
 
 void MainWindow::AddText(const QString& suffix) {
+    if (current_operation_ == Operation::NO_OPERATION) {
+        ui_->l_formula->clear();
+    }
     SetText(input_number_ + suffix);
 }
 
@@ -103,7 +107,6 @@ void MainWindow::on_pbt_delete_clicked() {
 
 void MainWindow::on_pbt_toggle_sign_clicked() {
     if (input_number_.isEmpty()) {
-        ShowResult(-active_number_);
         return;
     }
 
@@ -135,12 +138,12 @@ QString MainWindow::OpToString(Operation operation) {
 void MainWindow::SetOperation(Operation operation) {
     if (current_operation_ == Operation::NO_OPERATION) {
         calculator_.Set(active_number_);
+        input_number_.clear();
     }
     current_operation_ = operation;
     ui_->l_formula->setText(QString("%1 %2")
                                .arg(calculator_.GetNumber())
                                .arg(OpToString(current_operation_)));
-    input_number_.clear();
 }
 
 void MainWindow::ShowResult(Number number) {
@@ -217,6 +220,9 @@ void MainWindow::on_pbt_memory_save_clicked() {
 
 void MainWindow::on_pbt_memory_recall_clicked() {
     if (has_memory_) {
+        if (current_operation_ == Operation::NO_OPERATION) {
+            ui_->l_formula->clear();
+        }
         ShowResult(memory_number_);
     }
 }
